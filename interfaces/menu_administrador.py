@@ -78,9 +78,18 @@ class MenuAdministrador:
 
     def registrar_estudiante(self):
 
-        print("\n===== REGISTRAR ESTUDIANTE =====")
+        Terminal.encabezado(
+            "REGISTRAR ESTUDIANTE"
+        )
 
-        id_usuario = input("ID del usuario: ").strip().upper()
+        id_usuario = self.__gestor_usuarios.generar_id(
+            Estudiante
+        )
+
+        Terminal.informacion(
+            f"ID generado automáticamente: {id_usuario}"
+        )
+
         nombre = input("Nombre: ").strip()
         apellido = input("Apellido: ").strip()
         correo = input("Correo: ").strip()
@@ -88,10 +97,12 @@ class MenuAdministrador:
         escuela = input("Escuela profesional: ").strip()
 
         if not all([
-            id_usuario, nombre, apellido,
+            nombre, apellido,
             correo, codigo, escuela
         ]):
-            raise ValueError("Todos los campos son obligatorios.")
+            raise ValueError(
+                "Todos los campos son obligatorios."
+            )
 
         estudiante = Estudiante(
             id_usuario,
@@ -102,15 +113,36 @@ class MenuAdministrador:
             escuela
         )
 
-        self.__gestor_usuarios.registrar_usuario(estudiante)
+        self.__gestor_usuarios.registrar_usuario(
+            estudiante
+        )
 
-        print("\nEstudiante registrado correctamente.")
+        Terminal.exito(
+            "Estudiante registrado correctamente."
+        )
+
+        Terminal.informacion(
+            f"ID asignado: {estudiante.id_usuario}"
+        )
+
+        Terminal.advertencia(
+            "Recuerde asignar las credenciales al estudiante."
+        )
 
     def registrar_profesional(self):
 
-        print("\n===== REGISTRAR PROFESIONAL =====")
+        Terminal.encabezado(
+            "REGISTRAR PROFESIONAL"
+        )
 
-        id_usuario = input("ID del usuario: ").strip().upper()
+        id_usuario = self.__gestor_usuarios.generar_id(
+            Profesional
+        )
+
+        Terminal.informacion(
+            f"ID generado automáticamente: {id_usuario}"
+        )
+
         nombre = input("Nombre: ").strip()
         apellido = input("Apellido: ").strip()
         correo = input("Correo: ").strip()
@@ -118,10 +150,12 @@ class MenuAdministrador:
         codigo = input("Código profesional: ").strip()
 
         if not all([
-            id_usuario, nombre, apellido,
-            correo, especialidad, codigo
+            nombre, apellido, correo,
+            especialidad, codigo
         ]):
-            raise ValueError("Todos los campos son obligatorios.")
+            raise ValueError(
+                "Todos los campos son obligatorios."
+            )
 
         profesional = Profesional(
             id_usuario,
@@ -132,9 +166,21 @@ class MenuAdministrador:
             codigo
         )
 
-        self.__gestor_usuarios.registrar_usuario(profesional)
+        self.__gestor_usuarios.registrar_usuario(
+            profesional
+        )
 
-        print("\nProfesional registrado correctamente.")
+        Terminal.exito(
+            "Profesional registrado correctamente."
+        )
+
+        Terminal.informacion(
+            f"ID asignado: {profesional.id_usuario}"
+        )
+
+        Terminal.advertencia(
+            "Recuerde asignar las credenciales al profesional."
+        )
 
     def registrar_servicio(self):
 

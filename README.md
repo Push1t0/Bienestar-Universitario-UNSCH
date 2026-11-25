@@ -159,6 +159,25 @@ de la clase Usuario, reutilizado por sus clases hijas.
 El sistema también verifica que no existan identificadores
 duplicados.
 
+### Generación automática de identificadores
+
+El sistema genera automáticamente los identificadores
+de los usuarios según su rol:
+
+- Estudiantes: E001, E002, E003...
+- Profesionales: P001, P002, P003...
+- Administradores: A001, A002, A003...
+
+La numeración es independiente para cada rol y se calcula
+a partir del mayor identificador registrado.
+
+Esta funcionalidad se encuentra centralizada en el método
+generar_id() de la clase GestorUsuarios.
+
+El registro interactivo de nuevos administradores
+no está habilitado.
+
+
 ## Persistencia de datos
 
 El sistema utiliza archivos JSON para conservar la información
@@ -194,7 +213,8 @@ desarrolladas mediante unittest.
 | Autenticación | 9 |
 | Persistencia | 7 |
 | Identificadores por rol | 12 |
-| Total | 56 |
+| Generación automática de ID | 10 |
+| Total | 66 |
 
 Para ejecutar todas las pruebas:
 
@@ -221,6 +241,15 @@ Versión académica 1.1 funcional con 56 pruebas
 automatizadas aprobadas.
 
 ## Historial de versiones
+
+### Versión 1.2
+
+- Generación automática de identificadores.
+- Numeración independiente según el rol.
+- Simplificación del registro de estudiantes.
+- Simplificación del registro de profesionales.
+- Continuidad de la numeración entre ejecuciones.
+- Incorporación de 10 nuevas pruebas automatizadas.
 
 ### Versión 1.1
 

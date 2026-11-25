@@ -51,6 +51,34 @@ class GestorUsuarios:
 
         return None
 
+    def generar_id(self, tipo_usuario):
+
+        prefijos = {
+            Estudiante: "E",
+            Profesional: "P",
+            Administrador: "A"
+        }
+
+        if tipo_usuario not in prefijos:
+            raise ValueError("Tipo de usuario inválido.")
+
+        prefijo = prefijos[tipo_usuario]
+
+        numero_mayor = 0
+
+        for usuario in self.__usuarios:
+
+            if isinstance(usuario, tipo_usuario):
+
+                numero = int(usuario.id_usuario[1:])
+
+                if numero > numero_mayor:
+                    numero_mayor = numero
+
+        siguiente_numero = numero_mayor + 1
+
+        return f"{prefijo}{siguiente_numero:03d}"
+
     def obtener_estudiantes(self):
 
         return [
