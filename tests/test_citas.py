@@ -18,21 +18,21 @@ class TestCitas(unittest.TestCase):
         self.gestor = GestorCitas()
 
         self.estudiante = Estudiante(
-            "U001", "Juan", "Pérez",
+            "E001", "Juan", "Pérez",
             "juan@unsch.edu.pe",
             "20260001",
             "Ingeniería de Sistemas"
         )
 
         self.otro_estudiante = Estudiante(
-            "U004", "Ana", "Torres",
+            "E002", "Ana", "Torres",
             "ana@unsch.edu.pe",
             "20260002",
             "Enfermería"
         )
 
         self.profesional = Profesional(
-            "U002", "María", "García",
+            "P001", "María", "García",
             "maria@unsch.edu.pe",
             "Psicología",
             "PRO001"

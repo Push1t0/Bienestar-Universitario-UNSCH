@@ -21,7 +21,7 @@ Es un prototipo académico que utiliza datos ficticios.
 - Curso: Programación Orientada a Objetos
 - Autor: Diego Daniel Rojas Vilchez
 - Año: 2026
-- Versión: 1.0
+- Versión: 1.1
 
 ## Objetivo general
 
@@ -129,15 +129,35 @@ No requiere instalar librerías externas.
 
 | Rol | ID | Contraseña de prueba |
 |-----|----|----------------------|
-| Estudiante | U001 | Estudiante123 |
-| Estudiante | U004 | Estudiante123 |
-| Profesional | U002 | Profesional123 |
-| Profesional | U005 | Profesional123 |
-| Profesional | U006 | Profesional123 |
-| Administrador | U003 | Admin12345 |
+| Estudiante | E001 | Estudiante123 |
+| Estudiante | E002 | Estudiante123 |
+| Profesional | P001 | Profesional123 |
+| Profesional | P002 | Profesional123 |
+| Profesional | P003 | Profesional123 |
+| Administrador | A001 | Admin12345 |
 
-Estas credenciales son exclusivamente para una instalación
-académica de demostración.
+Estas credenciales corresponden a una instalación nueva
+del sistema y son exclusivamente para fines académicos.
+
+## Identificadores por rol
+
+El sistema utiliza identificadores diferenciados según
+el tipo de usuario.
+
+| Rol | Prefijo | Ejemplo |
+|-----|---------|---------|
+| Estudiante | E | E001 |
+| Profesional | P | P001 |
+| Administrador | A | A001 |
+
+Los identificadores deben contener el prefijo correspondiente
+al rol, seguido de al menos tres dígitos.
+
+La validación se realiza mediante un método estático
+de la clase Usuario, reutilizado por sus clases hijas.
+
+El sistema también verifica que no existan identificadores
+duplicados.
 
 ## Persistencia de datos
 
@@ -163,8 +183,8 @@ o modificadas.
 
 ## Pruebas automatizadas
 
-El sistema cuenta con 44 pruebas automatizadas desarrolladas
-mediante unittest.
+El sistema cuenta con 56 pruebas automatizadas
+desarrolladas mediante unittest.
 
 | Módulo | Pruebas |
 |--------|---------|
@@ -173,15 +193,16 @@ mediante unittest.
 | Gestión de citas | 10 |
 | Autenticación | 9 |
 | Persistencia | 7 |
-| Total | 44 |
+| Identificadores por rol | 12 |
+| Total | 56 |
 
-Para ejecutar las pruebas:
+Para ejecutar todas las pruebas:
 
     py -m unittest discover -s tests -v
 
 Resultado obtenido durante el desarrollo:
 
-    Ran 44 tests in 1.642s
+    Ran 56 tests in 1.638s
 
     OK
 
@@ -196,8 +217,29 @@ Resultado obtenido durante el desarrollo:
 
 ## Estado del proyecto
 
-Versión académica funcional con 44 pruebas automatizadas
-aprobadas.
+Versión académica 1.1 funcional con 56 pruebas
+automatizadas aprobadas.
+
+## Historial de versiones
+
+### Versión 1.1
+
+- Identificadores exclusivos según el rol del usuario.
+- Validación de identificadores mediante herencia.
+- Migración de usuarios y credenciales existentes.
+- Conservación de citas y horarios.
+- Incorporación de 12 nuevas pruebas automatizadas.
+- Actualización de la documentación.
+
+### Versión 1.0
+
+- Implementación inicial del sistema.
+- Gestión de usuarios, servicios, horarios y citas.
+- Autenticación mediante contraseñas.
+- Persistencia de datos mediante JSON.
+- Interfaz interactiva de consola.
+- Reportes estadísticos.
+- 44 pruebas automatizadas aprobadas.
 
 ## Autor
 

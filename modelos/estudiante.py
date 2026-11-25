@@ -7,6 +7,8 @@ class Estudiante(Usuario):
     def __init__(self, id_usuario, nombre, apellido,
                  correo, codigo, escuela_profesional):
 
+        self.validar_id(id_usuario, "E")
+
         super().__init__(id_usuario, nombre, apellido, correo)
 
         self.__codigo = codigo

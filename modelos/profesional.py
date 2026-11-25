@@ -7,6 +7,8 @@ class Profesional(Usuario):
     def __init__(self, id_usuario, nombre, apellido,
                  correo, especialidad, codigo_profesional):
 
+        self.validar_id(id_usuario, "P")
+
         super().__init__(id_usuario, nombre, apellido, correo)
 
         self.__especialidad = especialidad

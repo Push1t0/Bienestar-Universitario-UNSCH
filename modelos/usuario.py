@@ -1,6 +1,5 @@
-
+import re
 from abc import ABC, abstractmethod
-
 
 class Usuario(ABC):
 
@@ -39,3 +38,18 @@ class Usuario(ABC):
     @abstractmethod
     def mostrar_menu(self):
         pass
+
+    @staticmethod
+    def validar_id(id_usuario, prefijo):
+
+        patron = rf"{prefijo}[0-9]{{3,}}"
+
+        if not isinstance(id_usuario, str):
+            raise ValueError("El ID debe ser una cadena de texto.")
+
+        if not re.fullmatch(patron, id_usuario):
+            raise ValueError(
+                f"El ID debe comenzar con '{prefijo}' "
+                f"seguido de al menos tres dígitos. "
+                f"Ejemplo: {prefijo}001"
+            )

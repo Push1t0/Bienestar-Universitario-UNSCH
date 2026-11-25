@@ -4,14 +4,16 @@ from gestores.generador_reportes import GeneradorReportes
 
 
 class Administrador(Usuario, GeneradorReportes):
-
+ 
     def __init__(self, id_usuario, nombre, apellido,
                  correo, cargo):
+
+        self.validar_id(id_usuario, "A")
 
         super().__init__(id_usuario, nombre, apellido, correo)
 
         self.__cargo = cargo
-
+        
     @property
     def cargo(self):
         return self.__cargo

@@ -15,7 +15,7 @@ class TestHorarios(unittest.TestCase):
         self.fecha = date.today() + timedelta(days=1)
 
         self.profesional = Profesional(
-            "U002", "María", "García",
+            "P001", "María", "García",
             "maria@unsch.edu.pe",
             "Psicología",
             "PRO001"

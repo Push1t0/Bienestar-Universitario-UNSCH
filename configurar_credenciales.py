@@ -5,14 +5,14 @@ from gestores.gestor_autenticacion import GestorAutenticacion
 def main():
 
     autenticacion = GestorAutenticacion()
-
+  
     credenciales = {
-        "U001": "Estudiante123",
-        "U004": "Estudiante123",
-        "U002": "Profesional123",
-        "U005": "Profesional123",
-        "U006": "Profesional123",
-        "U003": "Admin12345"
+        "E001": "Estudiante123",
+        "E002": "Estudiante123",
+        "P001": "Profesional123",
+        "P002": "Profesional123",
+        "P003": "Profesional123",
+        "A001": "Admin12345"
     }
 
     for id_usuario, contrasena in credenciales.items():

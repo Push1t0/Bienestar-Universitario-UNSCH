@@ -19,14 +19,14 @@ def cargar_datos_iniciales(gestor_usuarios, gestor_servicios):
     # Estudiantes
 
     estudiante1 = Estudiante(
-        "U001", "Juan", "Pérez",
+        "E001", "Juan", "Pérez",
         "juan@unsch.edu.pe",
         "20260001",
         "Ingeniería de Sistemas"
     )
 
     estudiante2 = Estudiante(
-        "U004", "Ana", "Torres",
+        "E002", "Ana", "Torres",
         "ana@unsch.edu.pe",
         "20260002",
         "Enfermería"
@@ -35,21 +35,21 @@ def cargar_datos_iniciales(gestor_usuarios, gestor_servicios):
     # Profesionales
 
     profesional1 = Profesional(
-        "U002", "María", "García",
+        "P001", "María", "García",
         "maria@unsch.edu.pe",
         "Psicología",
         "PRO001"
     )
 
     profesional2 = Profesional(
-        "U005", "Luis", "Mendoza",
+        "P002", "Luis", "Mendoza",
         "luis@unsch.edu.pe",
         "Medicina general",
         "PRO002"
     )
 
     profesional3 = Profesional(
-        "U006", "Laura", "Flores",
+        "P003", "Laura", "Flores",
         "laura@unsch.edu.pe",
         "Odontología",
         "PRO003"
@@ -58,7 +58,7 @@ def cargar_datos_iniciales(gestor_usuarios, gestor_servicios):
     # Administrador
 
     administrador = Administrador(
-        "U003", "Carlos", "López",
+        "A001", "Carlos", "López",
         "carlos@unsch.edu.pe",
         "Administrador de Bienestar"
     )

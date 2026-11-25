@@ -26,7 +26,7 @@ class TestAutenticacion(unittest.TestCase):
         )
 
         self.autenticacion.registrar_credenciales(
-            "U001",
+            "E001",
             "Estudiante123"
         )
 
@@ -34,7 +34,7 @@ class TestAutenticacion(unittest.TestCase):
 
         self.assertTrue(
             self.autenticacion.autenticar(
-                "U001", "Estudiante123"
+                "E001", "Estudiante123"
             )
         )
 
@@ -42,7 +42,7 @@ class TestAutenticacion(unittest.TestCase):
 
         self.assertFalse(
             self.autenticacion.autenticar(
-                "U001", "Incorrecta123"
+                "E001", "Incorrecta123"
             )
         )
 
@@ -50,7 +50,7 @@ class TestAutenticacion(unittest.TestCase):
 
         self.assertFalse(
             self.autenticacion.autenticar(
-                "U999", "Estudiante123"
+                "E999", "Estudiante123"
             )
         )
 
@@ -59,7 +59,7 @@ class TestAutenticacion(unittest.TestCase):
         with self.assertRaises(ValueError):
 
             self.autenticacion.registrar_credenciales(
-                "U001", "Estudiante123"
+                "E001", "Estudiante123"
             )
 
     def test_contrasena_corta(self):
@@ -67,26 +67,26 @@ class TestAutenticacion(unittest.TestCase):
         with self.assertRaises(ValueError):
 
             self.autenticacion.registrar_credenciales(
-                "U002", "123"
+                "E002", "123"
             )
 
     def test_cambiar_contrasena(self):
 
         self.autenticacion.cambiar_contrasena(
-            "U001",
+            "E001",
             "Estudiante123",
             "Unsch2026"
         )
 
         self.assertTrue(
             self.autenticacion.autenticar(
-                "U001", "Unsch2026"
+                "E001", "Unsch2026"
             )
         )
 
         self.assertFalse(
             self.autenticacion.autenticar(
-                "U001", "Estudiante123"
+                "E001", "Estudiante123"
             )
         )
 
@@ -95,7 +95,7 @@ class TestAutenticacion(unittest.TestCase):
         with self.assertRaises(ValueError):
 
             self.autenticacion.cambiar_contrasena(
-                "U001",
+                "E001",
                 "Incorrecta123",
                 "Unsch2026"
             )
@@ -108,7 +108,7 @@ class TestAutenticacion(unittest.TestCase):
 
         self.assertTrue(
             nueva_autenticacion.autenticar(
-                "U001", "Estudiante123"
+                "E001", "Estudiante123"
             )
         )
 
@@ -125,8 +125,8 @@ class TestAutenticacion(unittest.TestCase):
             json.dumps(contenido)
         )
 
-        self.assertIn("hash", contenido["U001"])
-        self.assertIn("salt", contenido["U001"])
+        self.assertIn("hash", contenido["E001"])
+        self.assertIn("salt", contenido["E001"])
 
 
 if __name__ == "__main__":

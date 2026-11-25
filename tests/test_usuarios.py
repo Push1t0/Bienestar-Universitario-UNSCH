@@ -17,21 +17,21 @@ class TestUsuarios(unittest.TestCase):
         self.gestor = GestorUsuarios()
 
         self.estudiante = Estudiante(
-            "U001", "Juan", "Pérez",
+            "E001", "Juan", "Pérez",
             "juan@unsch.edu.pe",
             "20260001",
             "Ingeniería de Sistemas"
         )
 
         self.profesional = Profesional(
-            "U002", "María", "García",
+            "P001", "María", "García",
             "maria@unsch.edu.pe",
             "Psicología",
             "PRO001"
         )
 
         self.administrador = Administrador(
-            "U003", "Carlos", "López",
+            "A001", "Carlos", "López",
             "carlos@unsch.edu.pe",
             "Administrador"
         )
@@ -56,13 +56,13 @@ class TestUsuarios(unittest.TestCase):
 
         self.gestor.registrar_usuario(self.estudiante)
 
-        resultado = self.gestor.buscar_usuario("U001")
+        resultado = self.gestor.buscar_usuario("E001")
 
         self.assertIs(resultado, self.estudiante)
 
     def test_usuario_inexistente(self):
 
-        resultado = self.gestor.buscar_usuario("U999")
+        resultado = self.gestor.buscar_usuario("E999")
 
         self.assertIsNone(resultado)
 
@@ -104,7 +104,7 @@ class TestUsuarios(unittest.TestCase):
         with self.assertRaises(TypeError):
 
             Usuario(
-                "U010", "Prueba",
+                "E010", "Prueba",
                 "Usuario", "prueba@unsch.edu.pe"
             )
 
@@ -113,7 +113,7 @@ class TestUsuarios(unittest.TestCase):
         self.gestor.registrar_usuario(self.estudiante)
 
         otro = Estudiante(
-            "U009", "Pedro", "Ramos",
+            "E009", "Pedro", "Ramos",
             "pedro@unsch.edu.pe",
             "20260001",
             "Ingeniería Civil"

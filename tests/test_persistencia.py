@@ -37,14 +37,14 @@ class TestPersistencia(unittest.TestCase):
         self.citas = GestorCitas()
 
         self.estudiante = Estudiante(
-            "U001", "Juan", "Pérez",
+            "E001", "Juan", "Pérez",
             "juan@unsch.edu.pe",
             "20260001",
             "Ingeniería de Sistemas"
         )
 
         self.profesional = Profesional(
-            "U002", "María", "García",
+            "P001", "María", "García",
             "maria@unsch.edu.pe",
             "Psicología",
             "PRO001"
@@ -76,7 +76,7 @@ class TestPersistencia(unittest.TestCase):
         fecha = date.today() + timedelta(days=1)
 
         self.horario = self.servicios.registrar_horario(
-            "U002",
+            "P001",
             "HOR001",
             fecha,
             time(8, 0),
@@ -84,7 +84,7 @@ class TestPersistencia(unittest.TestCase):
         )
 
         self.agenda = self.servicios.obtener_agenda(
-            "U002"
+            "P001"
         )
 
         self.cita = self.citas.reservar_cita(
@@ -130,7 +130,7 @@ class TestPersistencia(unittest.TestCase):
             self.guardar_y_cargar()
         )
 
-        estudiante = usuarios.buscar_usuario("U001")
+        estudiante = usuarios.buscar_usuario("E001")
 
         self.assertIsInstance(
             estudiante, Estudiante
@@ -174,7 +174,7 @@ class TestPersistencia(unittest.TestCase):
             self.guardar_y_cargar()
         )
 
-        agenda = servicios.obtener_agenda("U002")
+        agenda = servicios.obtener_agenda("P001")
 
         self.assertFalse(
             agenda.horarios[0].disponible
@@ -212,11 +212,11 @@ class TestPersistencia(unittest.TestCase):
             self.guardar_y_cargar()
         )
 
-        estudiante = usuarios.buscar_usuario("U001")
+        estudiante = usuarios.buscar_usuario("E001")
 
         servicio = servicios.buscar_servicio("SER001")
 
-        agenda = servicios.obtener_agenda("U002")
+        agenda = servicios.obtener_agenda("P001")
 
         nueva_cita = citas.reservar_cita(
             estudiante,
