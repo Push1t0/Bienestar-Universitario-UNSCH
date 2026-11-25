@@ -75,6 +75,56 @@ class GestorCitas:
 
         cita.cancelar()
 
+    def reprogramar_cita(self, id_cita, estudiante,
+                         agenda, nuevo_horario):
+
+        if not isinstance(estudiante, Estudiante):
+            raise TypeError(
+                "Solo los estudiantes pueden reprogramar citas."
+            )
+
+        cita = self.buscar_cita(id_cita)
+
+        if cita is None:
+            raise ValueError("La cita no existe.")
+
+        if cita.estudiante.id_usuario != estudiante.id_usuario:
+            raise ValueError(
+                "La cita no pertenece al estudiante."
+            )
+
+        # Verificar citas simultáneas
+
+        for otra_cita in self.__citas:
+
+            if otra_cita.id_cita == id_cita:
+                continue
+
+            if otra_cita.estudiante.id_usuario != estudiante.id_usuario:
+                continue
+
+            if otra_cita.estado != "Confirmada":
+                continue
+
+            if otra_cita.horario.fecha == nuevo_horario.fecha:
+
+                if (
+                    nuevo_horario.hora_inicio < otra_cita.horario.hora_fin
+                    and nuevo_horario.hora_fin > otra_cita.horario.hora_inicio
+                ):
+
+                    raise ValueError(
+                        "El estudiante ya tiene otra cita "
+                        "en ese horario."
+                    )
+
+        cita.reprogramar(
+            agenda,
+            nuevo_horario
+        )
+
+        return cita
+
     def atender_cita(self, id_cita, profesional):
 
         cita = self.buscar_cita(id_cita)

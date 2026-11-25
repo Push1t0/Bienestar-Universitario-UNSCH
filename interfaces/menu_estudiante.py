@@ -9,15 +9,18 @@ class MenuEstudiante:
         self.__gestor_servicios = gestor_servicios
         self.__gestor_citas = gestor_citas
         self.__menu_cuenta = MenuCuenta(estudiante, autenticacion)
-
-
+ 
     def ejecutar(self):
 
         while True:
+
             Terminal.limpiar()
+
             self.__estudiante.mostrar_menu()
 
-            opcion = Terminal.solicitar("Seleccione una opción: ")
+            opcion = Terminal.solicitar(
+                "Seleccione una opción: "
+            )
 
             try:
 
@@ -39,8 +42,11 @@ class MenuEstudiante:
                 elif opcion == "6":
                     self.__menu_cuenta.cambiar_contrasena()
 
+                elif opcion == "7":
+                    self.reprogramar_cita()
+
                 elif opcion == "0":
-                    print("\nSesión cerrada.")
+                    Terminal.exito("Sesión cerrada.")
                     break
 
                 else:
@@ -194,3 +200,145 @@ class MenuEstudiante:
         )
 
         print("\nCita cancelada correctamente.")
+
+    def reprogramar_cita(self):
+
+        Terminal.encabezado(
+            "REPROGRAMAR CITA"
+        )
+
+        citas = [
+            cita for cita in
+            self.__gestor_citas.obtener_citas_estudiante(
+                self.__estudiante.id_usuario
+            )
+            if cita.estado == "Confirmada"
+            and cita.horario.es_futuro()
+        ]
+
+        if not citas:
+
+            Terminal.advertencia(
+                "No tiene citas disponibles para reprogramar."
+            )
+
+            return
+
+        TablaCitas.mostrar(citas)
+
+        id_cita = Terminal.solicitar(
+            "Código de la cita: "
+        ).upper()
+
+        cita_elegida = None
+
+        for cita in citas:
+
+            if cita.id_cita == id_cita:
+                cita_elegida = cita
+                break
+
+        if cita_elegida is None:
+            raise ValueError("Cita no encontrada.")
+
+        agenda = self.__gestor_servicios.obtener_agenda(
+            cita_elegida.profesional.id_usuario
+        )
+
+        if agenda is None:
+            raise ValueError("Agenda no encontrada.")
+
+        horarios = agenda.obtener_disponibles()
+
+        if not horarios:
+
+            Terminal.advertencia(
+                "No existen nuevos horarios disponibles."
+            )
+
+            return
+
+        Terminal.encabezado(
+            "NUEVOS HORARIOS DISPONIBLES"
+        )
+
+        filas = []
+
+        for horario in horarios:
+
+            filas.append([
+                horario.id_horario,
+                horario.fecha.strftime("%d/%m/%Y"),
+                horario.hora_inicio.strftime("%H:%M"),
+                horario.hora_fin.strftime("%H:%M")
+            ])
+
+        Terminal.tabla(
+            ["ID", "Fecha", "Inicio", "Fin"],
+            filas
+        )
+
+        id_horario = Terminal.solicitar(
+            "Seleccione el nuevo horario: "
+        ).upper()
+
+        nuevo_horario = None
+
+        for horario in horarios:
+
+            if horario.id_horario == id_horario:
+
+                nuevo_horario = horario
+                break
+
+        if nuevo_horario is None:
+            raise ValueError("Horario no encontrado.")
+
+        Terminal.encabezado(
+            "CONFIRMAR REPROGRAMACIÓN"
+        )
+
+        anterior = cita_elegida.horario
+
+        Terminal.tabla(
+            ["Detalle", "Horario anterior", "Nuevo horario"],
+            [
+                [
+                    "Fecha",
+                    anterior.fecha.strftime("%d/%m/%Y"),
+                    nuevo_horario.fecha.strftime("%d/%m/%Y")
+                ],
+                [
+                    "Hora",
+                    anterior.hora_inicio.strftime("%H:%M"),
+                    nuevo_horario.hora_inicio.strftime("%H:%M")
+                ]
+            ]
+        )
+
+        confirmacion = Terminal.solicitar(
+            "¿Confirmar reprogramación? (S/N): "
+        ).upper()
+
+        if confirmacion != "S":
+
+            Terminal.informacion(
+                "Reprogramación no realizada."
+            )
+
+            return
+
+        cita_actualizada = (
+            self.__gestor_citas.reprogramar_cita(
+                id_cita,
+                self.__estudiante,
+                agenda,
+                nuevo_horario
+            )
+        )
+
+        Terminal.exito(
+            "Cita reprogramada correctamente."
+        )
+
+        TablaCitas.mostrar([cita_actualizada])

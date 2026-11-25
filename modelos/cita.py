@@ -78,6 +78,42 @@ class Cita:
 
         self.__estado = "No asistió"
 
+    def reprogramar(self, agenda, nuevo_horario):
+
+        if self.__estado != "Confirmada":
+            raise ValueError(
+                "Solo se pueden reprogramar citas confirmadas."
+            )
+
+        if not self.__horario.es_futuro():
+            raise ValueError(
+                "La cita ya ha iniciado."
+            )
+
+        if agenda.profesional is not self.__profesional:
+            raise ValueError(
+                "El horario debe pertenecer al mismo profesional."
+            )
+
+        if nuevo_horario not in agenda.horarios:
+            raise ValueError(
+                "El horario no pertenece a la agenda."
+            )
+
+        if nuevo_horario is self.__horario:
+            raise ValueError(
+                "Debe seleccionar un horario diferente."
+            )
+
+        # Reservar primero el nuevo horario
+        nuevo_horario.reservar()
+
+        # Liberar el horario anterior
+        self.__horario.liberar()
+
+        # Actualizar la cita
+        self.__horario = nuevo_horario
+
     def mostrar_datos(self):
 
         print(f"Código de cita: {self.id_cita}")

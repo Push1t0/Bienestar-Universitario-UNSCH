@@ -29,7 +29,7 @@ class Estudiante(Usuario):
         super().mostrar_datos()
         print(f"Código: {self.codigo}")
         print(f"Escuela: {self.escuela_profesional}")
-
+ 
     def mostrar_menu(self):
 
         Terminal.encabezado(
@@ -49,6 +49,7 @@ class Estudiante(Usuario):
         Terminal.opcion(4, "Consultar mis citas")
         Terminal.opcion(5, "Cancelar cita")
         Terminal.opcion(6, "Cambiar contraseña")
+        Terminal.opcion(7, "Reprogramar cita")
         Terminal.opcion(0, "Cerrar sesión")
 
         Terminal.linea()

@@ -177,6 +177,25 @@ generar_id() de la clase GestorUsuarios.
 El registro interactivo de nuevos administradores
 no está habilitado.
 
+### Reprogramación de citas
+
+El estudiante puede modificar la fecha y hora de una
+cita confirmada sin necesidad de cancelarla.
+
+Características:
+
+- Conservación del identificador original de la cita.
+- Conservación del estudiante, servicio y profesional.
+- Liberación automática del horario anterior.
+- Reserva automática del nuevo horario.
+- Validación de disponibilidad.
+- Prevención de citas simultáneas.
+- Restricción de citas canceladas o iniciadas.
+- Confirmación antes de realizar la reprogramación.
+- Persistencia de los cambios mediante archivos JSON.
+
+La reprogramación se realiza dentro de la agenda
+del mismo profesional.
 
 ## Persistencia de datos
 
@@ -202,7 +221,7 @@ o modificadas.
 
 ## Pruebas automatizadas
 
-El sistema cuenta con 56 pruebas automatizadas
+El sistema cuenta con 90 pruebas automatizadas
 desarrolladas mediante unittest.
 
 | Módulo | Pruebas |
@@ -211,10 +230,11 @@ desarrolladas mediante unittest.
 | Horarios y agendas | 9 |
 | Gestión de citas | 10 |
 | Autenticación | 9 |
-| Persistencia | 7 |
+| Persistencia | 10 |
 | Identificadores por rol | 12 |
 | Generación automática de ID | 10 |
-| Total | 66 |
+| Reprogramación de citas | 21 |
+| **Total** | **90** |
 
 Para ejecutar todas las pruebas:
 
@@ -222,7 +242,7 @@ Para ejecutar todas las pruebas:
 
 Resultado obtenido durante el desarrollo:
 
-    Ran 56 tests in 1.638s
+    Ran 90 tests in 1.628s
 
     OK
 
@@ -237,10 +257,30 @@ Resultado obtenido durante el desarrollo:
 
 ## Estado del proyecto
 
-Versión académica 1.1 funcional con 56 pruebas
-automatizadas aprobadas.
+Versión académica 1.3 funcional.
+
+- Desarrollado completamente en Python.
+- Arquitectura modular orientada a objetos.
+- Interfaz interactiva de consola.
+- Autenticación y control de acceso por roles.
+- Persistencia mediante archivos JSON.
+- 90 pruebas automatizadas aprobadas.
+- Sin dependencias externas.
+- Control de versiones mediante Git y GitHub.
 
 ## Historial de versiones
+
+### Versión 1.3
+
+- Implementación de la reprogramación de citas.
+- Nueva opción en el panel del estudiante.
+- Validación de propiedad y estado de las citas.
+- Prevención de conflictos de horarios.
+- Liberación automática de horarios anteriores.
+- Conservación de los datos originales de la cita.
+- Persistencia de las citas reprogramadas.
+- Incorporación de 24 nuevas pruebas automatizadas.
+- 90 pruebas automatizadas aprobadas.
 
 ### Versión 1.2
 

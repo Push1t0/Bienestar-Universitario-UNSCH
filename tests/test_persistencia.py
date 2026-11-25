@@ -1,4 +1,3 @@
-
 import unittest
 import tempfile
 
@@ -229,6 +228,130 @@ class TestPersistencia(unittest.TestCase):
             nueva_cita.id_cita, "CIT0002"
         )
 
+    def test_recuperar_cita_reprogramada(self):
+
+        agenda = self.servicios.obtener_agenda("P001")
+
+        horario_anterior = self.cita.horario
+
+        nuevo_horario = agenda.agregar_horario(
+            "HOR999",
+            horario_anterior.fecha + timedelta(days=1),
+            horario_anterior.hora_inicio,
+            horario_anterior.hora_fin
+        )
+
+        id_original = self.cita.id_cita
+
+        self.citas.reprogramar_cita(
+            id_original,
+            self.estudiante,
+            agenda,
+            nuevo_horario
+        )
+
+        usuarios, servicios, citas = (
+            self.guardar_y_cargar()
+        )
+
+        cita_recuperada = citas.buscar_cita(
+            id_original
+        )
+
+        self.assertIsNotNone(cita_recuperada)
+
+        self.assertEqual(
+            cita_recuperada.id_cita,
+            id_original
+        )
+
+        self.assertEqual(
+            cita_recuperada.horario.id_horario,
+            "HOR999"
+        )
+
+        self.assertEqual(
+            cita_recuperada.estado,
+            "Confirmada"
+        )
+
+    def test_recuperar_horario_anterior_liberado(self):
+
+        agenda = self.servicios.obtener_agenda("P001")
+
+        horario_anterior = self.cita.horario
+
+        id_anterior = horario_anterior.id_horario
+
+        nuevo_horario = agenda.agregar_horario(
+            "HOR999",
+            horario_anterior.fecha + timedelta(days=1),
+            horario_anterior.hora_inicio,
+            horario_anterior.hora_fin
+        )
+
+        self.citas.reprogramar_cita(
+            self.cita.id_cita,
+            self.estudiante,
+            agenda,
+            nuevo_horario
+        )
+
+        usuarios, servicios, citas = (
+            self.guardar_y_cargar()
+        )
+
+        agenda_recuperada = servicios.obtener_agenda(
+            "P001"
+        )
+
+        horario_recuperado = next(
+            horario
+            for horario in agenda_recuperada.horarios
+            if horario.id_horario == id_anterior
+        )
+
+        self.assertTrue(
+            horario_recuperado.disponible
+        )
+
+    def test_recuperar_nuevo_horario_ocupado(self):
+
+        agenda = self.servicios.obtener_agenda("P001")
+
+        horario_anterior = self.cita.horario
+
+        nuevo_horario = agenda.agregar_horario(
+            "HOR999",
+            horario_anterior.fecha + timedelta(days=1),
+            horario_anterior.hora_inicio,
+            horario_anterior.hora_fin
+        )
+
+        self.citas.reprogramar_cita(
+            self.cita.id_cita,
+            self.estudiante,
+            agenda,
+            nuevo_horario
+        )
+
+        usuarios, servicios, citas = (
+            self.guardar_y_cargar()
+        )
+
+        agenda_recuperada = servicios.obtener_agenda(
+            "P001"
+        )
+
+        horario_recuperado = next(
+            horario
+            for horario in agenda_recuperada.horarios
+            if horario.id_horario == "HOR999"
+        )
+
+        self.assertFalse(
+            horario_recuperado.disponible
+        )
 
 if __name__ == "__main__":
     unittest.main()
