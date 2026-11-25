@@ -1,0 +1,36 @@
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Configuración local
+.vscode/
+.idea/
+.env
+
+# Datos y credenciales
+datos/*.json
+datos/*.tmp
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Pruebas manuales
+prueba_autenticacion.py
+prueba_terminal.py
+
+# Archivos del sistema operativo
+Thumbs.db
+.DS_Store
+
+# Cobertura de pruebas
+.coverage
+htmlcov/
