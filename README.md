@@ -21,7 +21,7 @@ Es un prototipo académico que utiliza datos ficticios.
 - Curso: Programación Orientada a Objetos
 - Autor: Diego Daniel Rojas Vilchez
 - Año: 2026
-- Versión: 1.1
+- Versión: 1.3.1
 
 ## Objetivo general
 
@@ -39,6 +39,7 @@ fundamentales de la Programación Orientada a Objetos.
 - Cancelar citas.
 - Consultar el historial de citas.
 - Cambiar contraseña.
+- Reprogramar citas.
 
 ### Profesional
 
@@ -74,7 +75,8 @@ fundamentales de la Programación Orientada a Objetos.
 | Asociación | Estudiante y Cita |
 | Agregación | Servicio y Profesional |
 | Composición | Agenda y Horario |
-| Métodos estáticos | Clase Terminal |
+| Métodos estáticos | Usuario.validar_id() y Terminal.limpiar() |
+| Métodos de clase | Cita.restaurar() y métodos de Terminal |
 | Métodos de clase | Restauración de citas |
 | Excepciones | Validación de operaciones |
 
