@@ -221,7 +221,7 @@ o modificadas.
 
 ## Pruebas automatizadas
 
-El sistema cuenta con 90 pruebas automatizadas
+El sistema cuenta con 106 pruebas automatizadas
 desarrolladas mediante unittest.
 
 | Módulo | Pruebas |
@@ -234,15 +234,18 @@ desarrolladas mediante unittest.
 | Identificadores por rol | 12 |
 | Generación automática de ID | 10 |
 | Reprogramación de citas | 21 |
-| **Total** | **90** |
+| Menú del estudiante | 8 |
+| Menú del profesional | 4 |
+| Menú del administrador | 4 |
+| **Total** | **106** |
 
-Para ejecutar todas las pruebas:
+Para ejecutar las pruebas:
 
     py -m unittest discover -s tests -v
 
-Resultado obtenido durante el desarrollo:
+Resultado obtenido:
 
-    Ran 90 tests in 1.628s
+    Ran 106 tests in 1.650s
 
     OK
 
@@ -257,18 +260,30 @@ Resultado obtenido durante el desarrollo:
 
 ## Estado del proyecto
 
-Versión académica 1.3 funcional.
+Versión académica 1.3.1 funcional.
 
 - Desarrollado completamente en Python.
 - Arquitectura modular orientada a objetos.
 - Interfaz interactiva de consola.
 - Autenticación y control de acceso por roles.
-- Persistencia mediante archivos JSON.
-- 90 pruebas automatizadas aprobadas.
+- Confirmación automática de citas.
+- Persistencia de datos mediante JSON.
+- 106 pruebas automatizadas aprobadas.
 - Sin dependencias externas.
 - Control de versiones mediante Git y GitHub.
 
 ## Historial de versiones
+
+### Versión 1.3.1
+
+- Corrección de la consulta de horarios del estudiante.
+- Eliminación de métodos duplicados.
+- Revisión del menú del profesional.
+- Revisión del menú del administrador.
+- Incorporación de 16 pruebas automatizadas de interfaz.
+- Validación de las opciones de los menús.
+- 106 pruebas automatizadas aprobadas.
+- Mejoras de estabilidad del sistema.
 
 ### Versión 1.3
 

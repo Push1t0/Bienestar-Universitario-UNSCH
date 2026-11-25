@@ -57,19 +57,80 @@ class MenuEstudiante:
 
             Terminal.pausa()
 
-    def consultar_citas(self):
-
-        citas = self.__gestor_citas.obtener_citas_estudiante(
-            self.__estudiante.id_usuario
-        )
+    def consultar_horarios(self):
 
         Terminal.encabezado(
-            "MIS CITAS",
-            f"{self.__estudiante.nombre} "
-            f"{self.__estudiante.apellido}"
+            "CONSULTAR HORARIOS DISPONIBLES"
         )
 
-        TablaCitas.mostrar(citas)
+        self.__gestor_servicios.mostrar_servicios()
+
+        id_servicio = input(
+            "ID del servicio: "
+        ).strip().upper()
+
+        servicio = self.__gestor_servicios.buscar_servicio(
+            id_servicio
+        )
+
+        if servicio is None:
+            raise ValueError("El servicio no existe.")
+
+        if not servicio.activo:
+            raise ValueError("El servicio no está disponible.")
+
+        if not servicio.profesionales:
+
+            Terminal.advertencia(
+                "No existen profesionales asignados."
+            )
+
+            return
+
+        for profesional in servicio.profesionales:
+
+            Terminal.encabezado(
+                f"{profesional.nombre} {profesional.apellido}",
+                profesional.especialidad
+            )
+
+            agenda = self.__gestor_servicios.obtener_agenda(
+                profesional.id_usuario
+            )
+
+            if agenda is None:
+
+                Terminal.advertencia(
+                    "El profesional no tiene una agenda."
+                )
+
+                continue
+
+            horarios = agenda.obtener_disponibles()
+
+            if not horarios:
+
+                Terminal.advertencia(
+                    "No existen horarios disponibles."
+                )
+
+                continue
+
+            filas = []
+
+            for horario in horarios:
+
+                filas.append([
+                    horario.id_horario,
+                    horario.fecha.strftime("%d/%m/%Y"),
+                    horario.hora_inicio.strftime("%H:%M"),
+                    horario.hora_fin.strftime("%H:%M")
+                ])
+
+            Terminal.tabla(
+                ["ID", "Fecha", "Inicio", "Fin"],
+                filas
+            )
 
     def reservar_cita(self):
 
