@@ -155,7 +155,6 @@ def cargar_datos_iniciales(gestor_usuarios, gestor_servicios):
 
             contador += 1
 
-
 def main():
 
     gestor_usuarios = GestorUsuarios()

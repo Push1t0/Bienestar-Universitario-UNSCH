@@ -1,8 +1,6 @@
-
 class Cita:
 
-    def __init__(self, id_cita, estudiante,
-                 servicio, agenda, horario):
+    def __init__(self, id_cita, estudiante, servicio, agenda, horario):
 
         if not servicio.activo:
             raise ValueError("El servicio está inactivo.")

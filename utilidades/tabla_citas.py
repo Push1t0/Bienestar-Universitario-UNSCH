@@ -1,6 +1,4 @@
-
 from utilidades.terminal import Terminal
-
 
 class TablaCitas:
 

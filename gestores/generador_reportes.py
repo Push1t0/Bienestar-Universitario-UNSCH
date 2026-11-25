@@ -1,7 +1,5 @@
-
 from utilidades.terminal import Terminal
 from utilidades.tabla_citas import TablaCitas
-
 
 class GeneradorReportes:
 
